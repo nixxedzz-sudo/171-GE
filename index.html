@@ -3,11 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>171 WEB - Protótipo GTA Brasileiro</title>
+  <title>171 WEB v0.1 - GTA Brasileiro</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="hud">
+  <!-- Menu Principal -->
+  <div id="main-menu">
+    <div class="menu-overlay"></div>
+    <div class="menu-content">
+      <div class="logo-badge">EDIÇÃO DA QUEBRADA</div>
+      <h1 class="game-title">171 <span>WEB</span></h1>
+      <p class="game-subtitle">A vida na rua não tem tutorial.</p>
+
+      <div class="menu-buttons">
+        <button id="btn-play" class="menu-btn primary">▶ JOGAR</button>
+        <button id="btn-controls" class="menu-btn secondary">🎮 CONTROLES</button>
+      </div>
+    </div>
+
+    <div id="version-tag">v0.1</div>
+  </div>
+
+  <!-- Modal de Controles -->
+  <div id="controls-modal" class="hidden">
+    <div class="modal-card">
+      <h2>CONTROLES DO JOGO</h2>
+      <ul class="controls-list">
+        <li><span class="key">W A S D</span> ou <span class="key">Setas</span> <span>Andar / Dirigir</span></li>
+        <li><span class="key">F</span> <span>Entrar / Sair do Veículo</span></li>
+        <li><span class="key">ESPAÇO</span> <span>Freio de Mão / Dar Grau (Moto)</span></li>
+        <li><span class="key">E</span> <span>Sirene (Viatura PM)</span></li>
+        <li><span class="key">R</span> <span>Trocar Estação de Rádio</span></li>
+      </ul>
+      <button id="btn-close-controls" class="menu-btn primary">VOLTAR</button>
+    </div>
+  </div>
+
+  <!-- HUD em Jogo -->
+  <div id="hud" class="hidden">
     <div id="top-bar">
       <div id="wanted-box">
         <span class="label">PROCURADO:</span>
@@ -17,19 +50,12 @@
     </div>
 
     <div id="radio-box">
-      📻 Rádio: <span id="radio-station">Funk da Quebrada FM</span> (R para trocar)
+      📻 <span id="radio-station">Funk da Quebrada FM</span> <small>(R)</small>
     </div>
 
-    <div id="controls-help">
-      <strong>Controles:</strong><br>
-      WASD / Setas: Andar / Dirigir<br>
-      F: Entrar / Sair do Veículo<br>
-      ESPAÇO: Freio de mão / Grau (Moto)<br>
-      E: Buzina / Sirene<br>
-      R: Trocar Rádio
-    </div>
+    <div id="vehicle-indicator" class="hidden"></div>
 
-    <canvas id="minimap" width="160" height="160"></canvas>
+    <canvas id="minimap" width="170" height="170"></canvas>
   </div>
 
   <canvas id="gameCanvas"></canvas>
