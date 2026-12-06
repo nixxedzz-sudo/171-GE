@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>171 WEB - Protótipo GTA Brasileiro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="hud">
+    <div id="top-bar">
+      <div id="wanted-box">
+        <span class="label">PROCURADO:</span>
+        <span id="stars">☆☆☆☆☆</span>
+      </div>
+      <div id="money-box">R$ <span id="money">500</span></div>
+    </div>
+
+    <div id="radio-box">
+      📻 Rádio: <span id="radio-station">Funk da Quebrada FM</span> (R para trocar)
+    </div>
+
+    <div id="controls-help">
+      <strong>Controles:</strong><br>
+      WASD / Setas: Andar / Dirigir<br>
+      F: Entrar / Sair do Veículo<br>
+      ESPAÇO: Freio de mão / Grau (Moto)<br>
+      E: Buzina / Sirene<br>
+      R: Trocar Rádio
+    </div>
+
+    <canvas id="minimap" width="160" height="160"></canvas>
+  </div>
+
+  <canvas id="gameCanvas"></canvas>
+
+  <script src="game.js"></script>
+</body>
+</html>
